@@ -19,6 +19,7 @@ struct SpecialistCardView: View {
                     .frame(width: 45, height: 45)
                     .clipShape(.circle)
                     .foregroundStyle(Color("BackgroundColor"))
+                    .accessibilityHidden(true)
                 VStack(alignment: .leading, spacing: 3){
                     Text(specialist.name)
                         .font(.callout.bold())
@@ -28,6 +29,11 @@ struct SpecialistCardView: View {
                     Text("$\(specialist.minPrice, specifier: "%.2f") - $\(specialist.maxPrice, specifier: "%.2f")")
                         .font(.footnote.bold())
                 }
+                .accessibilityElement(children: .ignore)
+                .accessibilityLabel("\(specialist.name), \(specialist.specialty) specialist")
+                            .accessibilityValue(
+                                "Rating \(specialist.rating, specifier: "%.1f") out of 5. Price from \(specialist.minPrice, specifier: "%.2f") to \(specialist.maxPrice, specifier: "%.2f") dollars"
+                            )
                 
                 Spacer()
                 
@@ -37,6 +43,7 @@ struct SpecialistCardView: View {
                             .foregroundStyle(.yellow)
                         Text(String(format: "%.1f", specialist.rating))
                     }
+                    .accessibilityHidden(true)
                     NavigationLink(destination: BookAppointmentView()){
                         Text("Book")
                             .font(.callout.bold())
@@ -46,6 +53,9 @@ struct SpecialistCardView: View {
                             .foregroundStyle(.white)
                             .clipShape(RoundedRectangle(cornerRadius: 10))
                     }
+                    .accessibilityElement(children: .ignore)
+                    .accessibilityLabel("Book with \(specialist.name)")
+                    .accessibilityHint("Opens the booking screen")
                 }
             }
             .frame(width: 342, height: 80)

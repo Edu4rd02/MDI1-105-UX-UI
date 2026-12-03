@@ -11,7 +11,7 @@ import SwiftUI
 struct MDI1_105_project_CH14App: App {
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            SpecialistView()
         }
     }
 }

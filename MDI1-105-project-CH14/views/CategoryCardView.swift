@@ -34,6 +34,9 @@ struct CategoryCardView<Destination: View>: View {
             .frame(width: 100, height: 100)
             .background(.white)
             .clipShape(RoundedRectangle(cornerRadius: 8))
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel("\(category) category")
+            .accessibilityHint("Opens the categories screen")
         }
     }
 }
